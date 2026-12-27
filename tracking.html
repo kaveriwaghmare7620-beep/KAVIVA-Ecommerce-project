@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KAVIVA - Order Tracking</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="tracking-body">
+    <header class="tracking-header">
+      <h2><i class="fa-solid fa-box"></i> KAVIVA</h2>
+      <a href="orders.html">
+        <i class="fa-solid fa-arrow-left"></i> My Orders
+      </a>
+    </header>
+
+    <main class="modern-tracking-container">
+      <div class="tracking-title">
+        <h1>Track Your Order</h1>
+        <p>Follow your KAVIVA order delivery journey.</p>
+      </div>
+
+      <section class="tracking-main-card">
+        <div class="tracking-card-heading">
+          <div>
+            <h2>Delivery Progress</h2>
+            <p id="trackingMessage">Loading tracking details...</p>
+          </div>
+
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+
+        <div class="tracking-timeline">
+          <div>✓ Order Placed</div>
+          <div>✓ Order Confirmed</div>
+          <div class="current">📦 Shipped</div>
+          <div>○ Out for Delivery</div>
+          <div>○ Delivered</div>
+        </div>
+      </section>
+
+      <section class="tracking-info-grid">
+        <div class="tracking-info-card">
+          <i class="fa-solid fa-barcode"></i>
+          <h3>Tracking Number</h3>
+          <p id="trackingNumber">Loading...</p>
+        </div>
+
+        <div class="tracking-info-card">
+          <i class="fa-solid fa-truck"></i>
+          <h3>Courier Partner</h3>
+          <p id="courierPartner">Loading...</p>
+        </div>
+
+        <div class="tracking-info-card">
+          <i class="fa-solid fa-calendar-check"></i>
+          <h3>Expected Delivery</h3>
+          <p id="expectedDelivery">Loading...</p>
+        </div>
+
+        <div class="tracking-info-card">
+          <i class="fa-solid fa-calendar-day"></i>
+          <h3>Actual Delivery</h3>
+          <p id="actualDelivery">Loading...</p>
+        </div>
+      </section>
+
+      <section class="tracking-history-card">
+        <h2>
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          Order Status History
+        </h2>
+
+        <div id="statusHistory" class="status-history">
+          <p>Loading order history...</p>
+        </div>
+      </section>
+
+      <div class="tracking-footer">
+        <a href="orders.html">
+          <i class="fa-solid fa-bag-shopping"></i>
+          Back to My Orders
+        </a>
+      </div>
+    </main>
+
+    <script src="tracking.js"></script>
+  </body>
+</html>

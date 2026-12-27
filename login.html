@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Kaviva - Login</title>
+
+    <link rel="stylesheet" href="login.css" />
+  </head>
+
+  <body>
+    <div class="login-container">
+      <div class="kaviva-logo">
+        <a href="index.html">kaviva<span>.in</span></a>
+      </div>
+
+      <div class="login-box">
+        <h1>Sign in</h1>
+
+        <form id="loginForm">
+          <label for="email">Email or mobile phone number</label>
+          <input
+            type="text"
+            id="email"
+            name="email"
+            placeholder="Enter email or mobile number"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter password"
+            required
+          />
+
+          <button type="submit" class="login-btn">Sign in</button>
+        </form>
+
+        <p class="terms">
+          By continuing, you agree to Kaviva's Conditions of Use and Privacy
+          Notice.
+        </p>
+
+        <hr />
+
+        <p class="new-user">New to Kaviva?</p>
+
+        <a href="signup.html" class="create-account">
+          Create your Kaviva account
+        </a>
+      </div>
+
+      <p class="footer-text">© 2026 Kaviva. For educational purposes only.</p>
+    </div>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+
+          try {
+            const response = await fetch("http://localhost:5000/api/login", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                email: email,
+                password: password,
+              }),
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+              localStorage.setItem("loggedInUser", result.user.name);
+              localStorage.setItem("loggedInEmail", result.user.email);
+              localStorage.setItem("loggedInRole", result.user.role);
+              localStorage.setItem("authToken", result.token);
+              console.log("Token received:", !!result.token);
+
+              alert("Welcome, " + result.user.name + "!");
+              if (result.user.role === "admin") {
+                window.location.href = "admin.html";
+              } else {
+                window.location.href = "index.html";
+              }
+            } else {
+              alert(result.message || "Login failed.");
+            }
+          } catch (error) {
+            console.error("Login error:", error);
+            alert("Cannot connect to server. Please check the backend.");
+          }
+        });
+    </script>
+  </body>
+</html>
